@@ -2,7 +2,7 @@
 export const COLS = 10, ROWS = 8;
 
 export const TERRAIN = {
-  '.': { name: 'Causeway', cost: 1, def: 0, color: '#3d5a52', alt: '#42635a' },
+  '.': { name: 'Causeway', cost: 1, def: 0, color: '#4c5f4b', alt: '#54684f' },
   's': { name: 'Silt', cost: 1, def: 0, color: '#8a7a52', alt: '#937f55' },
   'f': { name: 'Reedwood', cost: 2, def: 2, color: '#274d3a', alt: '#2b5540' },
   'h': { name: 'Bell Hill', cost: 2, def: 1, rangeBonus: 1, color: '#6d6a4a', alt: '#75724f' },

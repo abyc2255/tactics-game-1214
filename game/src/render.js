@@ -77,10 +77,14 @@ function drawHighlights(ctx, g) {
   const sel = g.units.find(u => u.id === g.selectedId);
   if (!sel || sel.hp <= 0 || g.phase !== 'player' || g.over) return;
   if (!sel.moved) {
-    ctx.fillStyle = 'rgba(80,180,255,0.34)';
     for (const key of moveTiles(g, sel).keys()) {
       const [x, y] = key.split(',').map(Number);
+      ctx.fillStyle = 'rgba(70,200,255,0.30)';
       ctx.fillRect(OX + x * TILE + 3, OY + y * TILE + 3, TILE - 6, TILE - 6);
+      ctx.strokeStyle = 'rgba(150,225,255,0.85)'; ctx.lineWidth = 1.5;
+      ctx.strokeRect(OX + x * TILE + 3, OY + y * TILE + 3, TILE - 6, TILE - 6);
+      ctx.fillStyle = 'rgba(220,245,255,0.9)';
+      ctx.beginPath(); ctx.arc(OX + x * TILE + TILE / 2, OY + y * TILE + TILE / 2, 4, 0, 7); ctx.fill();
     }
   }
   const { foes, allies } = targetsInRange(g, sel);
@@ -259,7 +263,7 @@ function drawPanel(ctx, g, forecastInfo) {
   ctx.fillStyle = '#9fb8b0'; ctx.font = 'bold 13px Georgia';
   ctx.fillText('CHRONICLE', 792, 592);
   ctx.font = '13.5px Georgia'; ctx.fillStyle = '#d7e6df';
-  g.log.slice(-4).forEach((line, i) => ctx.fillText('· ' + line.slice(0, 62), 792, 614 + i * 18));
+  g.log.slice(-4).forEach((line, i) => ctx.fillText('· ' + line.slice(0, 60), 792, 614 + i * 18));
 }
 
 function drawHeader(ctx, g) {
@@ -280,7 +284,7 @@ function drawHeader(ctx, g) {
     if (u.acted && u.side === 'player') { ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.roundRect(x, y, 54, 40, 7); ctx.fill(); }
     ctx.strokeStyle = g.selectedId === u.id ? '#fff' : 'rgba(242,193,78,0.4)';
     ctx.lineWidth = g.selectedId === u.id ? 2.5 : 1; ctx.stroke();
-    ctx.fillStyle = '#fff8e8'; ctx.font = 'bold 11px Georgia'; ctx.textAlign = 'center';
+    ctx.fillStyle = u.cls === 'cleric' ? '#274b5e' : '#fff8e8'; ctx.font = 'bold 11px Georgia'; ctx.textAlign = 'center';
     ctx.fillText(u.name.slice(0, 7), x + 27, y + 17);
     ctx.font = '11px Georgia'; ctx.fillText(u.hp + ' HP', x + 27, y + 32);
     ctx.textAlign = 'left';

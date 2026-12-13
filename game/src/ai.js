@@ -22,7 +22,7 @@ export function planEnemy(g, foe) {
       if (!best || score > best.score) best = { x, y, target, score };
     }
     if (bell && dist(ghost, bell) === 1) {
-      const score = 10 + (g.turn > 4 ? 8 : 0);
+      const score = 7 + (g.turn > 4 ? 8 : 0);
       if (!best || score > best.score) best = { x, y, bell: true, score };
     }
   }
@@ -44,7 +44,7 @@ export function actEnemy(g, foe) {
   const plan = planEnemy(g, foe);
   foe.x = plan.x; foe.y = plan.y; foe.moved = true;
   if (plan.bell) {
-    g.bellHp = Math.max(0, g.bellHp - 6);
+    g.bellHp = Math.max(0, g.bellHp - 4);
     log(g, `${foe.name} cracks the Sunken Bell (${g.bellHp}/${g.bellMax}).`);
     checkEnd(g);
   } else if (plan.target && plan.target.hp > 0) {

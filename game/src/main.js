@@ -162,7 +162,7 @@ function poseShot(name) {
     const mara = g.units[0]; mara.x = 3; mara.y = 4;
     g.units[1].x = 2; g.units[1].y = 6; g.units[2].x = 4; g.units[2].y = 6; g.units[3].x = 3; g.units[3].y = 5;
     const husk = g.units.find(u => u.name === 'Husk A'); husk.x = 6; husk.y = 3; husk.hp = 11;
-    g.turn = 3; g.selectedId = mara.id; g.hover = { x: 5, y: 4 };
+    g.turn = 3; g.selectedId = mara.id; g.hover = { x: 6, y: 3 };
     log(g, 'Mara holds the causeway.'); log(g, 'Ivo wounded Husk A for 7.');
   } else if (name === 'attack') {
     g = newBattle(1, 11, { Mara: 2, Ivo: 2, Sef: 2, Noor: 2 });
@@ -189,7 +189,7 @@ function poseShot(name) {
     log(g, 'Bell Wraith down — the crown breaks.');
   }
 }
-if (params.get('shot')) poseShot(params.get('shot'));
+if (params.get('shot')) { canvas.style.width = '100vw'; canvas.style.height = '100vh'; poseShot(params.get('shot')); }
 else g.selectedId = alive(g, 'player')[0].id;
 
 function frame(time) {
